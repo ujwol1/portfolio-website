@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Calc Hub — Concrete, Rebar, Nepal Land & Tax Calculator</title>
+  <meta name="description" content="Calculate concrete mix quantities, steel rebar weight, Nepal Ropani/Bigha land area, and FY 2083/84 salary tax & freelance rates." />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Pro <span>Calc Hub</span></h1>
+      <p>Fast engineering, land conversion, and income tax calculators built with Python &amp; FastAPI.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Calculator sections">
+      <button class="tab active" data-tab="concrete">Concrete BOQ</button>
+      <button class="tab" data-tab="rebar">Rebar Weight</button>
+      <button class="tab" data-tab="land">Nepal Land</button>
+      <button class="tab" data-tab="tax">Tax &amp; Freelance</button>
+    </nav>
+
+    <section id="tab-concrete" class="panel active card">
+      <h2>Concrete Mix &amp; Material Estimator</h2>
+      <div class="grid-3">
+        <label>Length (m) <input id="c-len" type="number" step="0.1" value="6" /></label>
+        <label>Width (m) <input id="c-wid" type="number" step="0.1" value="4" /></label>
+        <label>Depth (m) <input id="c-dep" type="number" step="0.01" value="0.15" /></label>
+        <label>Cement Ratio <input id="c-cem-r" type="number" step="0.5" value="1" /></label>
+        <label>Sand Ratio <input id="c-sand-r" type="number" step="0.5" value="1.5" /></label>
+        <label>Aggregate Ratio <input id="c-agg-r" type="number" step="0.5" value="3" /></label>
+        <label>Cement Rate (NPR/bag) <input id="r-cem" type="number" value="750" /></label>
+        <label>Sand Rate (NPR/m³) <input id="r-sand" type="number" value="3200" /></label>
+        <label>Aggregate Rate (NPR/m³) <input id="r-agg" type="number" value="3600" /></label>
+      </div>
+      <button class="btn" onclick="runConcrete()">Calculate Concrete</button>
+      <div id="out-concrete" class="result"></div>
+    </section>
+
+    <section id="tab-rebar" class="panel card">
+      <h2>Steel Rebar Weight Calculator</h2>
+      <div class="grid-2">
+        <label>Diameter (mm) <input id="rb-dia" type="number" step="1" value="12" /></label>
+        <label>Single Bar Length (m) <input id="rb-len" type="number" step="0.1" value="12" /></label>
+        <label>Number of Bars <input id="rb-qty" type="number" step="1" value="25" /></label>
+        <label>Rate per kg (NPR) <input id="rb-rate" type="number" step="1" value="105" /></label>
+      </div>
+      <button class="btn" onclick="runRebar()">Calculate Rebar</button>
+      <div id="out-rebar" class="result"></div>
+    </section>
+
+    <section id="tab-land" class="panel card">
+      <h2>Nepal Land Area Converter</h2>
+      <div class="grid-2">
+        <label>System
+          <select id="l-sys">
+            <option value="ropani">Ropani – Aana – Paisa – Daam</option>
+            <option value="bigha">Bigha – Kattha – Dhur</option>
+            <option value="sqft">Square Feet (sq. ft.)</option>
+            <option value="sqm">Square Meters (m²)</option>
+          </select>
+        </label>
+        <label>Single Value (for sq. ft. / m²) <input id="l-val" type="number" value="1369" /></label>
+      </div>
+      <div class="grid-4">
+        <label>Ropani <input id="l-rop" type="number" value="0" /></label>
+        <label>Aana <input id="l-aan" type="number" value="4" /></label>
+        <label>Paisa <input id="l-pai" type="number" value="0" /></label>
+        <label>Daam <input id="l-daa" type="number" value="0" /></label>
+      </div>
+      <div class="grid-3">
+        <label>Bigha <input id="l-big" type="number" value="0" /></label>
+        <label>Kattha <input id="l-kat" type="number" value="1" /></label>
+        <label>Dhur <input id="l-dhu" type="number" value="0" /></label>
+      </div>
+      <button class="btn" onclick="runLand()">Convert Land Area</button>
+      <div id="out-land" class="result"></div>
+    </section>
+
+    <section id="tab-tax" class="panel card">
+      <h2>Nepal Salary Tax (FY 2083/84) &amp; Freelance Rate</h2>
+      <div class="grid-2">
+        <label>Annual Gross Salary (NPR) <input id="t-inc" type="number" value="1200000" /></label>
+        <label>SSF / EPF / CIT Deduction (NPR) <input id="t-ded" type="number" value="120000" /></label>
+        <label>Target Monthly Freelance Pay (USD) <input id="f-usd" type="number" value="1500" /></label>
+        <label>Billable Hours / Month <input id="f-hrs" type="number" value="120" /></label>
+        <label>Platform Fee (%) <input id="f-fee" type="number" value="10" /></label>
+        <label><input id="t-ssf" type="checkbox" checked /> Contributing to SSF (waives 1% first slab)</label>
+      </div>
+      <button class="btn" onclick="runTax()">Calculate Tax &amp; Rate</button>
+      <div id="out-tax" class="result"></div>
+    </section>
+
+    <section class="card guide">
+      <h2>Reference Notes &amp; Formulas</h2>
+      <p>Concrete dry volume uses a <strong>1.54</strong> expansion multiplier and <strong>0.0347 m³</strong> per 50 kg cement bag. Steel bar weight uses <strong>d² / 162.2 kg/m</strong>.</p>
+      <p>Land conversions use standard Nepal equivalents: <strong>1 Ropani = 5,476 sq. ft.</strong> (16 Aana) and <strong>1 Bigha = 72,900 sq. ft.</strong> (20 Kattha).</p>
+      <p>FY 2083/84 salary tax applies progressive slabs up to <strong>29%</strong> above NPR 40 lakh, with SSF contributors exempt from the 1% tax on the first NPR 10 lakh.</p>
+    </section>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
