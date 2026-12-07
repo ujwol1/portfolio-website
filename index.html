@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Calc Hub — Concrete BOQ, Rebar, Nepal Land & Tax Calculator</title>
+  <meta name="description" content="Free online Concrete Mix BOQ estimator, Steel Rebar weight calculator, Nepal Ropani/Bigha land converter, and FY 2083/84 Nepal Salary Tax & Freelance Rate calculator." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-flex">
+      <a href="index.html" class="brand">Pro<span>Calc</span>Hub</a>
+      <nav>
+        <a href="index.html">Calculators</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Free Construction, Land &amp; Income Calculators</h1>
+      <p>Instant estimates for concrete mix, steel rebar weight, Nepal land units (Ropani/Bigha), and FY 2083/84 salary tax &amp; freelance rates.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-target="concrete">1. Concrete &amp; BOQ</button>
+      <button class="tab" data-target="rebar">2. Rebar Weight</button>
+      <button class="tab" data-target="land">3. Nepal Land</button>
+      <button class="tab" data-target="tax">4. Tax &amp; Freelance</button>
+    </div>
+
+    <!-- 1. CONCRETE CALCULATOR -->
+    <section id="concrete" class="panel active card">
+      <h2>Concrete Mix &amp; Material Cost Estimator</h2>
+      <div class="grid-3">
+        <label>Length (m)<input type="number" id="c-len" value="6" step="0.1" min="0" /></label>
+        <label>Width (m)<input type="number" id="c-wid" value="4" step="0.1" min="0" /></label>
+        <label>Depth / Thickness (m)<input type="number" id="c-dep" value="0.15" step="0.01" min="0" /></label>
+        <label>Mix Grade
+          <select id="c-grade">
+            <option value="1:1.5:3" selected>M20 (1 : 1.5 : 3)</option>
+            <option value="1:2:4">M15 (1 : 2 : 4)</option>
+            <option value="1:1:2">M25 (1 : 1 : 2)</option>
+            <option value="1:3:6">M10 (1 : 3 : 6)</option>
+          </select>
+        </label>
+        <label>Cement Rate (NPR / 50kg bag)<input type="number" id="r-cem" value="750" min="0" /></label>
+        <label>Sand Rate (NPR / m³)<input type="number" id="r-sand" value="3200" min="0" /></label>
+        <label>Aggregate Rate (NPR / m³)<input type="number" id="r-agg" value="3600" min="0" /></label>
+      </div>
+      <div id="out-concrete" class="result-box"></div>
+      <button class="btn secondary" id="btn-csv">Download BOQ as CSV (Excel)</button>
+    </section>
+
+    <!-- 2. REBAR WEIGHT CALCULATOR -->
+    <section id="rebar" class="panel card">
+      <h2>Steel Rebar Weight &amp; Cost Calculator</h2>
+      <div class="grid-2">
+        <label>Bar Diameter (mm)
+          <select id="rb-dia">
+            <option value="8">8 mm</option>
+            <option value="10">10 mm</option>
+            <option value="12" selected>12 mm</option>
+            <option value="16">16 mm</option>
+            <option value="20">20 mm</option>
+            <option value="25">25 mm</option>
+          </select>
+        </label>
+        <label>Cut Length per Bar (m)<input type="number" id="rb-len" value="12" step="0.1" min="0" /></label>
+        <label>Number of Bars<input type="number" id="rb-qty" value="20" step="1" min="1" /></label>
+        <label>Steel Rate (NPR / kg)<input type="number" id="rb-rate" value="105" step="1" min="0" /></label>
+      </div>
+      <div id="out-rebar" class="result-box"></div>
+    </section>
+
+    <!-- 3. NEPAL LAND CONVERTER -->
+    <section id="land" class="panel card">
+      <h2>Nepal Land Area Converter (Ropani &amp; Bigha)</h2>
+      <div class="grid-2">
+        <label>Input System
+          <select id="l-sys">
+            <option value="ropani">Ropani – Aana – Paisa – Daam (Hill/KTM)</option>
+            <option value="bigha">Bigha – Kattha – Dhur (Terai)</option>
+            <option value="sqft">Square Feet (sq. ft.)</option>
+            <option value="sqm">Square Meters (m²)</option>
+          </select>
+        </label>
+        <label id="wrap-single" style="display:none;">Area Value<input type="number" id="l-val" value="1369" min="0" /></label>
+      </div>
+      <div id="wrap-ropani" class="grid-4">
+        <label>Ropani<input type="number" id="l-rop" value="0" min="0" /></label>
+        <label>Aana<input type="number" id="l-aan" value="4" min="0" /></label>
+        <label>Paisa<input type="number" id="l-pai" value="0" min="0" /></label>
+        <label>Daam<input type="number" id="l-daa" value="0" min="0" /></label>
+      </div>
+      <div id="wrap-bigha" class="grid-3" style="display:none;">
+        <label>Bigha<input type="number" id="l-big" value="0" min="0" /></label>
+        <label>Kattha<input type="number" id="l-kat" value="1" min="0" /></label>
+        <label>Dhur<input type="number" id="l-dhu" value="0" min="0" /></label>
+      </div>
+      <div id="out-land" class="result-box"></div>
+    </section>
+
+    <!-- 4. TAX & FREELANCE CALCULATOR -->
+    <section id="tax" class="panel card">
+      <h2>Nepal Salary Tax (FY 2083/84) &amp; Freelance Rate</h2>
+      <div class="grid-2">
+        <label>Annual Gross Salary (NPR)<input type="number" id="t-inc" value="1200000" min="0" /></label>
+        <label>SSF / EPF / CIT Deduction (NPR)<input type="number" id="t-ded" value="120000" min="0" /></label>
+        <label>Target Monthly Freelance Pay (USD)<input type="number" id="f-usd" value="1500" min="0" /></label>
+        <label>Billable Hours per Month<input type="number" id="f-hrs" value="120" min="1" /></label>
+        <label>Platform Fee (%)<input type="number" id="f-fee" value="10" min="0" max="50" /></label>
+        <label class="check-row"><input type="checkbox" id="t-ssf" checked /> Contributing to SSF (waives 1% on first NPR 10 lakh)</label>
+      </div>
+      <div id="out-tax" class="result-box"></div>
+    </section>
+
+    <!-- MONETIZATION CTA -->
+    <section class="cta-card">
+      <div>
+        <h3>Need Automated Excel BOQ Sheets or Custom 2D AutoCAD Drawings?</h3>
+        <p>Get our 6-tab Civil Engineering BOQ Excel Pack ($5 / NPR 500) or request custom floor plans and quantity takeoffs.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="https://gumroad.com" target="_blank" rel="noopener" class="btn gold">Get Excel BOQ Pack ($5)</a>
+        <a href="contact.html" class="btn primary">Request CAD / BOQ</a>
+      </div>
+    </section>
+
+    <!-- SEO & ADSENSE EDITORIAL GUIDE -->
+    <article class="card guide">
+      <h2>Formulas &amp; Reference Standards Used</h2>
+      <h3>1. Concrete Dry Volume &amp; Cement Bags</h3>
+      <p>Wet concrete volume (<em>Length × Width × Depth</em>) is multiplied by <strong>1.54</strong> to account for voids when dry materials are mixed. One 50 kg bag of Portland cement occupies approximately <strong>0.0347 m³</strong>.</p>
+      <h3>2. Steel Rebar Weight Formula</h3>
+      <p>Unit weight per meter of round TMT steel reinforcement is calculated using <strong>W = d² / 162.2</strong> (in kg/m), where <em>d</em> is the nominal bar diameter in millimeters.</p>
+      <h3>3. Nepal Standard Land Measurement Units</h3>
+      <p>In the Hilly/Kathmandu system, <strong>1 Ropani = 16 Aana = 64 Paisa = 256 Daam = 5,476 sq. ft.</strong> (508.74 m²). In the Terai system, <strong>1 Bigha = 20 Kattha = 400 Dhur = 72,900 sq. ft.</strong> (6,772.63 m²).</p>
+      <h3>4. Nepal FY 2083/84 Salary Tax &amp; Freelance Remittance</h3>
+      <p>Resident individuals are taxed progressively across slabs starting at 1% up to NPR 10 lakh (waived for Social Security Fund contributors), 10% on the next NPR 5 lakh, 20% on the next NPR 10 lakh, 27% on the next NPR 15 lakh, and 29% above NPR 40 lakh. Foreign freelance income received in convertible currency through a Nepali bank with PAN (up to NPR 40 lakh) is subject to a 5% final tax.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 ProCalcHub &bull; <a href="about.html">About</a> &bull; <a href="privacy.html">Privacy Policy</a> &bull; <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
